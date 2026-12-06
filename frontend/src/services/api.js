@@ -1,7 +1,7 @@
 // Wishly Frontend API Service Layer
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-export const APP_BASE_URL = import.meta.env.VITE_APP_URL || (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5173');
+const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+export const APP_BASE_URL = import.meta.env.VITE_APP_URL || (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000');
 
 /**
  * Check backend API health status

@@ -2934,3 +2934,82 @@
     width: 100%;
   }
 }
+
+/* =========================================================
+   PURE NOTE — INVITATION CARDS HIGHLIGHTS GRID
+   ========================================================= */
+
+.invitations-grid-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+.invitation-highlight-card {
+  border: 1px solid var(--wishly-border);
+  border-radius: var(--wishly-radius-md);
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--wishly-transition), box-shadow var(--wishly-transition), border-color var(--wishly-transition);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--wishly-shadow-xs);
+}
+
+.invitation-highlight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--wishly-shadow-md);
+  border-color: var(--wishly-border-dark);
+}
+
+.invitation-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.invitation-card-icon {
+  font-size: 2.2rem;
+}
+
+.invitation-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--wishly-accent);
+  background: var(--wishly-accent-soft);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--wishly-radius-xs);
+}
+
+.invitation-card-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--wishly-ink);
+  margin-bottom: 0.3rem;
+}
+
+.invitation-card-tagline {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #C59B27;
+  margin-bottom: 0.75rem;
+}
+
+.invitation-card-desc {
+  font-size: 0.88rem;
+  color: var(--wishly-ink-secondary);
+  line-height: 1.62;
+  margin-bottom: 1.5rem;
+  flex: 1;
+}
+
+.invitation-card-action {
+  margin-top: auto;
+}
+

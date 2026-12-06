@@ -49,6 +49,118 @@ import { JustBecauseTemplate4 as YouAreSpecialTemplate } from './justBecause/tem
 import { JustBecauseTemplate5 as FromMyHeartTemplate } from './justBecause/template5/JustBecauseTemplate5.jsx';
 
 export const TEMPLATES = [
+  // ================= INVITATION CARDS (5) =================
+  {
+    id: 'wedding-invitation',
+    occasion: 'invitations',
+    name: 'Wedding Invitation',
+    description: 'Exquisite wax seal wedding invitation with ceremony details, venue map, dress code, and RSVP card.',
+    badge: 'Luxurious',
+    previewColor: '#C59B27',
+    supportedFields: ['recipientName', 'senderName', 'message', 'photos', 'date', 'venue', 'dressCode'],
+    defaultData: {
+      recipientName: 'Aarav & Meera',
+      senderName: 'The Sharma & Kapoor Families',
+      message: 'Together with their families, cordially invite you to celebrate their wedding union in love, joy, and timeless tradition.',
+      date: 'Saturday, November 28, 2026 at 5:00 PM',
+      venue: 'The Grand Palace Resort & Gardens, Udaipur',
+      dressCode: 'Traditional / Formal Evening Attire',
+      photos: [
+        'https://images.unsplash.com/photo-1519741497674-611481863552?w=1000&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1000&auto=format&fit=crop&q=80'
+      ]
+    },
+    component: OurStoryTemplate
+  },
+  {
+    id: 'birthday-invitation',
+    occasion: 'invitations',
+    name: 'Birthday Invitation',
+    description: 'Festive birthday party invitation with cake highlights, timeline, gift registry info, and guest RSVP.',
+    badge: 'Celebration',
+    previewColor: '#E05368',
+    supportedFields: ['recipientName', 'senderName', 'message', 'photos', 'date', 'venue', 'dressCode'],
+    defaultData: {
+      recipientName: 'Kian’s 30th Birthday Soirée',
+      senderName: 'Hosted by Rhea',
+      message: 'Good friends, great music, delicious food, and wonderful company. Come celebrate Kian’s milestone birthday!',
+      date: 'Friday, October 16, 2026 at 7:30 PM',
+      venue: 'The Glasshouse Rooftop Lounge, Mumbai',
+      dressCode: 'Cocktail Attire',
+      photos: [
+        'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1000&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1513151233558-d860c5398176?w=1000&auto=format&fit=crop&q=80'
+      ]
+    },
+    component: SweetCelebrationTemplate
+  },
+  {
+    id: 'anniversary-invitation',
+    occasion: 'invitations',
+    name: 'Anniversary Celebration Invitation',
+    description: 'Golden anniversary dinner invitation celebrating years of grace, devotion, and family.',
+    badge: 'Milestone',
+    previewColor: '#8E44AD',
+    supportedFields: ['recipientName', 'senderName', 'message', 'photos', 'date', 'venue', 'dressCode'],
+    defaultData: {
+      recipientName: 'Dr. Rajesh & Sunita’s 50th Golden Anniversary',
+      senderName: 'With love from their children',
+      message: 'Fifty years of holding hands, sharing dreams, and building a beautiful legacy together. Join us for a celebratory dinner.',
+      date: 'Sunday, December 20, 2026 at 6:00 PM',
+      venue: 'The Taj Mahal Palace Banquet Hall, Mumbai',
+      dressCode: 'Festive Formal',
+      photos: [
+        'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1000&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1000&auto=format&fit=crop&q=80'
+      ]
+    },
+    component: LoveLetterAnniversaryTemplate
+  },
+  {
+    id: 'party-invitation',
+    occasion: 'invitations',
+    name: 'Party Invitation',
+    description: 'Vibrant party invitation with music lineup, cocktail menu, dress code, and instant RSVP.',
+    badge: 'Party',
+    previewColor: '#27AE60',
+    supportedFields: ['recipientName', 'senderName', 'message', 'photos', 'date', 'venue', 'dressCode'],
+    defaultData: {
+      recipientName: 'The Annual Autumn Masquerade Ball',
+      senderName: 'The Social Committee',
+      message: 'Put on your masks and finest evening wear for an enigmatic night of music, dancing, and cocktails under the stars.',
+      date: 'Saturday, November 14, 2026 at 8:00 PM',
+      venue: 'The Skyline Pavilion, Downtown',
+      dressCode: 'Mask & Black Tie',
+      photos: [
+        'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1000&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1000&auto=format&fit=crop&q=80'
+      ]
+    },
+    component: SurprisePartyTemplate
+  },
+  {
+    id: 'get-together-invitation',
+    occasion: 'invitations',
+    name: 'Get Together Invitation',
+    description: 'Cozy weekend brunch or evening get-together invitation for friends and family.',
+    badge: 'Cozy',
+    previewColor: '#D35400',
+    supportedFields: ['recipientName', 'senderName', 'message', 'photos', 'date', 'venue', 'dressCode'],
+    defaultData: {
+      recipientName: 'Sunday Garden Brunch & Reunion',
+      senderName: 'Hosted by Maya & Rohan',
+      message: 'It’s been far too long! Join us for a relaxed Sunday afternoon filled with good food, endless stories, and warm company.',
+      date: 'Sunday, October 11, 2026 at 11:30 AM',
+      venue: 'The Greenlawn Courtyard Residence',
+      dressCode: 'Casual & Comfortable',
+      photos: [
+        'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1000&auto=format&fit=crop&q=80'
+      ]
+    },
+    component: MemoryWallTemplate
+  },
+
   // ================= BIRTHDAY (5) =================
   {
     id: 'birthday-memories',

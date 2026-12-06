@@ -452,33 +452,33 @@ export function BirthdayTemplate1({ data = {} }) {
               <rect x="167" y="258" width="26" height="100" rx="9" fill="#6d3a00" />
               <rect x="173" y="268" width="5" height="80" rx="2" fill="rgba(255,255,255,.1)" />
               {/* main branches */}
-              <line x1="180" y1="268" x2="86" y2="198" stroke="#6d3a00" stroke-width="13" strokeLinecap="round" />
-              <line x1="180" y1="268" x2="274" y2="198" stroke="#6d3a00" stroke-width="13" strokeLinecap="round" />
-              <line x1="180" y1="258" x2="180" y2="172" stroke="#6d3a00" stroke-width="12" strokeLinecap="round" />
+              <line x1="180" y1="268" x2="86" y2="198" stroke="#6d3a00" strokeWidth="13" strokeLinecap="round" />
+              <line x1="180" y1="268" x2="274" y2="198" stroke="#6d3a00" strokeWidth="13" strokeLinecap="round" />
+              <line x1="180" y1="258" x2="180" y2="172" stroke="#6d3a00" strokeWidth="12" strokeLinecap="round" />
               {/* secondary */}
-              <line x1="86" y1="198" x2="40" y2="150" stroke="#6d3a00" stroke-width="9" strokeLinecap="round" />
-              <line x1="86" y1="198" x2="124" y2="148" stroke="#6d3a00" stroke-width="9" strokeLinecap="round" />
-              <line x1="274" y1="198" x2="320" y2="150" stroke="#6d3a00" stroke-width="9" strokeLinecap="round" />
-              <line x1="274" y1="198" x2="236" y2="148" stroke="#6d3a00" stroke-width="9" strokeLinecap="round" />
-              <line x1="180" y1="172" x2="144" y2="124" stroke="#6d3a00" stroke-width="8" strokeLinecap="round" />
-              <line x1="180" y1="172" x2="216" y2="124" stroke="#6d3a00" stroke-width="8" strokeLinecap="round" />
-              <line x1="180" y1="172" x2="180" y2="104" stroke="#6d3a00" stroke-width="8" strokeLinecap="round" />
+              <line x1="86" y1="198" x2="40" y2="150" stroke="#6d3a00" strokeWidth="9" strokeLinecap="round" />
+              <line x1="86" y1="198" x2="124" y2="148" stroke="#6d3a00" strokeWidth="9" strokeLinecap="round" />
+              <line x1="274" y1="198" x2="320" y2="150" stroke="#6d3a00" strokeWidth="9" strokeLinecap="round" />
+              <line x1="274" y1="198" x2="236" y2="148" stroke="#6d3a00" strokeWidth="9" strokeLinecap="round" />
+              <line x1="180" y1="172" x2="144" y2="124" stroke="#6d3a00" strokeWidth="8" strokeLinecap="round" />
+              <line x1="180" y1="172" x2="216" y2="124" stroke="#6d3a00" strokeWidth="8" strokeLinecap="round" />
+              <line x1="180" y1="172" x2="180" y2="104" stroke="#6d3a00" strokeWidth="8" strokeLinecap="round" />
               {/* tertiary */}
-              <line x1="40" y1="150" x2="14" y2="112" stroke="#6d3a00" stroke-width="6" strokeLinecap="round" />
-              <line x1="40" y1="150" x2="58" y2="110" stroke="#6d3a00" stroke-width="6" strokeLinecap="round" />
-              <line x1="124" y1="148" x2="104" y2="110" stroke="#6d3a00" stroke-width="6" strokeLinecap="round" />
-              <line x1="124" y1="148" x2="144" y2="112" stroke="#6d3a00" stroke-width="6" strokeLinecap="round" />
-              <line x1="320" y1="150" x2="342" y2="110" stroke="#6d3a00" stroke-width="6" strokeLinecap="round" />
-              <line x1="320" y1="150" x2="302" y2="110" stroke="#6d3a00" stroke-width="6" strokeLinecap="round" />
-              <line x1="236" y1="148" x2="218" y2="110" stroke="#6d3a00" stroke-width="6" strokeLinecap="round" />
-              <line x1="236" y1="148" x2="254" y2="112" stroke="#6d3a00" stroke-width="6" strokeLinecap="round" />
-              <line x1="144" y1="124" x2="126" y2="90" stroke="#6d3a00" stroke-width="5" strokeLinecap="round" />
-              <line x1="144" y1="124" x2="158" y2="88" stroke="#6d3a00" stroke-width="5" strokeLinecap="round" />
-              <line x1="216" y1="124" x2="234" y2="90" stroke="#6d3a00" stroke-width="5" strokeLinecap="round" />
-              <line x1="216" y1="124" x2="202" y2="88" stroke="#6d3a00" stroke-width="5" strokeLinecap="round" />
-              <line x1="180" y1="104" x2="163" y2="68" stroke="#6d3a00" stroke-width="5" strokeLinecap="round" />
-              <line x1="180" y1="104" x2="197" y2="68" stroke="#6d3a00" stroke-width="5" strokeLinecap="round" />
-              <line x1="180" y1="104" x2="180" y2="58" stroke="#6d3a00" stroke-width="4" strokeLinecap="round" />
+              <line x1="40" y1="150" x2="14" y2="112" stroke="#6d3a00" strokeWidth="6" strokeLinecap="round" />
+              <line x1="40" y1="150" x2="58" y2="110" stroke="#6d3a00" strokeWidth="6" strokeLinecap="round" />
+              <line x1="124" y1="148" x2="104" y2="110" stroke="#6d3a00" strokeWidth="6" strokeLinecap="round" />
+              <line x1="124" y1="148" x2="144" y2="112" stroke="#6d3a00" strokeWidth="6" strokeLinecap="round" />
+              <line x1="320" y1="150" x2="342" y2="110" stroke="#6d3a00" strokeWidth="6" strokeLinecap="round" />
+              <line x1="320" y1="150" x2="302" y2="110" stroke="#6d3a00" strokeWidth="6" strokeLinecap="round" />
+              <line x1="236" y1="148" x2="218" y2="110" stroke="#6d3a00" strokeWidth="6" strokeLinecap="round" />
+              <line x1="236" y1="148" x2="254" y2="112" stroke="#6d3a00" strokeWidth="6" strokeLinecap="round" />
+              <line x1="144" y1="124" x2="126" y2="90" stroke="#6d3a00" strokeWidth="5" strokeLinecap="round" />
+              <line x1="144" y1="124" x2="158" y2="88" stroke="#6d3a00" strokeWidth="5" strokeLinecap="round" />
+              <line x1="216" y1="124" x2="234" y2="90" stroke="#6d3a00" strokeWidth="5" strokeLinecap="round" />
+              <line x1="216" y1="124" x2="202" y2="88" stroke="#6d3a00" strokeWidth="5" strokeLinecap="round" />
+              <line x1="180" y1="104" x2="163" y2="68" stroke="#6d3a00" strokeWidth="5" strokeLinecap="round" />
+              <line x1="180" y1="104" x2="197" y2="68" stroke="#6d3a00" strokeWidth="5" strokeLinecap="round" />
+              <line x1="180" y1="104" x2="180" y2="58" stroke="#6d3a00" strokeWidth="4" strokeLinecap="round" />
 
               {/* Dynamic Hearts */}
               <g id="heartSpots">

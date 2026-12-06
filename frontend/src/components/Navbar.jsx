@@ -53,19 +53,19 @@ export function Navbar() {
     <header className={`site-header ${isScrolled ? 'header-scrolled' : ''} ${mobileMenuOpen ? 'menu-open' : ''}`}>
       <div className="header-container">
         {/* Brand Wordmark */}
-        <Link to="/" className="brand-wordmark" onClick={closeMenu} aria-label="Wishly Home">
-          <img src="/logo.png" alt="Wishly logo" className="brand-logo-img" />
-          <span className="brand-name">Wishly</span>
+        <Link to="/" className="brand-wordmark" onClick={closeMenu} aria-label="Pure Note Home">
+          <img src="/logo.png" alt="Pure Note logo" className="brand-logo-img" />
+          <span className="brand-name">Pure Note</span>
           <span className="brand-dot"></span>
         </Link>
 
         {/* Desktop Navigation */}
         <nav className="desktop-nav" aria-label="Main Navigation">
           <a href="/#occasions" className="nav-link">
-            Occasions
+            Collections
           </a>
           <Link to="/templates" className={`nav-link ${isActive('/templates') ? 'active' : ''}`}>
-            Templates
+            Invitation Cards & Templates
           </Link>
           <a href="/#how-it-works" className="nav-link">
             How It Works
@@ -82,15 +82,15 @@ export function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             className="github-pill"
-            aria-label="Star Wishly on GitHub"
-            title="Star Wishly on GitHub"
+            aria-label="Star Pure Note on GitHub"
+            title="Star Pure Note on GitHub"
           >
             <span className="github-star-icon">⭐</span>
             <span className="github-pill-text">Star</span>
           </a>
 
           <Link to="/templates" className="btn btn-primary btn-sm nav-cta-btn">
-            Create a Wish
+            Create a Note ✨
           </Link>
 
           {/* Mobile hamburger toggle with 3-bar animated lines */}
@@ -131,8 +131,8 @@ export function Navbar() {
           >
             <div className="mobile-drawer-header">
               <Link to="/" className="brand-wordmark" onClick={closeMenu}>
-                <img src="/logo.png" alt="Wishly logo" className="brand-logo-img" />
-                <span className="brand-name">Wishly</span>
+                <img src="/logo.png" alt="Pure Note logo" className="brand-logo-img" />
+                <span className="brand-name">Pure Note</span>
                 <span className="brand-dot"></span>
               </Link>
               <button
@@ -152,11 +152,11 @@ export function Navbar() {
               </Link>
               <a href="/#occasions" className="mobile-nav-link" onClick={closeMenu}>
                 <span className="mobile-nav-num">02</span>
-                <span className="mobile-nav-text">Occasions</span>
+                <span className="mobile-nav-text">Collections</span>
               </a>
               <Link to="/templates" className={`mobile-nav-link ${isActive('/templates') ? 'active' : ''}`} onClick={closeMenu}>
                 <span className="mobile-nav-num">03</span>
-                <span className="mobile-nav-text">Templates (35)</span>
+                <span className="mobile-nav-text">Invitation Cards & Templates</span>
               </Link>
               <a href="/#how-it-works" className="mobile-nav-link" onClick={closeMenu}>
                 <span className="mobile-nav-num">04</span>
@@ -176,10 +176,10 @@ export function Navbar() {
                 className="mobile-github-box"
                 onClick={closeMenu}
               >
-                ⭐ Star Wishly on GitHub
+                ⭐ Star Pure Note on GitHub
               </a>
               <Link to="/templates" className="btn btn-primary btn-block mobile-create-btn" onClick={closeMenu}>
-                Create a Wish ✨
+                Create a Note ✨
               </Link>
             </div>
           </nav>

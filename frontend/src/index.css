@@ -16,25 +16,25 @@
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-accent: 'Cinzel', serif;
 
-  /* Master Palette: Warm Editorial Neutral Foundation with Parisian Accents */
-  --wishly-canvas: #FAFAF8;
-  --wishly-surface: #FFFFFF;
-  --wishly-surface-warm: #F5F3EF;
-  --wishly-surface-subtle: #EDEBE5;
+  /* Master Palette: PURE NOTE Warm Ivory & Wax Seal Gold */
+  --wishly-canvas: #FAF6F0;
+  --wishly-surface: #FFFDF9;
+  --wishly-surface-warm: #F3ECE2;
+  --wishly-surface-subtle: #E8DFD0;
   
-  --wishly-ink: #1A1816;
-  --wishly-ink-secondary: #5A554E;
-  --wishly-ink-muted: #908A82;
+  --wishly-ink: #2A231C;
+  --wishly-ink-secondary: #635246;
+  --wishly-ink-muted: #9E8B7C;
 
-  /* Restrained Accents */
-  --wishly-accent: #B83245;
-  --wishly-accent-hover: #9E2838;
-  --wishly-accent-soft: rgba(184, 50, 69, 0.06);
-  --wishly-accent-subtle: rgba(184, 50, 69, 0.12);
+  /* Restrained Luxury Accents */
+  --wishly-accent: #7C243B;
+  --wishly-accent-hover: #5E1A2C;
+  --wishly-accent-soft: rgba(124, 36, 59, 0.06);
+  --wishly-accent-subtle: rgba(124, 36, 59, 0.12);
   
-  --wishly-gold: #A67B0A;
-  --wishly-gold-soft: rgba(166, 123, 10, 0.08);
-  --wishly-gold-light: #E8C55A;
+  --wishly-gold: #C59B27;
+  --wishly-gold-soft: rgba(197, 155, 39, 0.1);
+  --wishly-gold-light: #E2C068;
 
   /* Functional Status */
   --wishly-success: #276738;
@@ -42,17 +42,17 @@
   --wishly-danger: #C02626;
 
   /* Architectural Hairline Borders */
-  --wishly-border: #E8E4DD;
-  --wishly-border-light: #F0ECE5;
-  --wishly-border-dark: #D1CABF;
-  --wishly-border-focus: rgba(184, 50, 69, 0.35);
+  --wishly-border: #E2DCD2;
+  --wishly-border-light: #EFE8DE;
+  --wishly-border-dark: #C9BDAE;
+  --wishly-border-focus: rgba(197, 155, 39, 0.45);
 
   /* Shadows — refined, less muddy, more architectural */
-  --wishly-shadow-xs: 0 1px 2px rgba(26, 24, 22, 0.04);
-  --wishly-shadow-sm: 0 1px 3px rgba(26, 24, 22, 0.04), 0 1px 2px rgba(26, 24, 22, 0.02);
-  --wishly-shadow-md: 0 4px 16px rgba(26, 24, 22, 0.06), 0 1px 4px rgba(26, 24, 22, 0.03);
-  --wishly-shadow-lg: 0 12px 32px rgba(26, 24, 22, 0.07), 0 2px 8px rgba(26, 24, 22, 0.03);
-  --wishly-shadow-xl: 0 20px 48px rgba(26, 24, 22, 0.09), 0 4px 12px rgba(26, 24, 22, 0.03);
+  --wishly-shadow-xs: 0 1px 2px rgba(42, 35, 28, 0.04);
+  --wishly-shadow-sm: 0 1px 3px rgba(42, 35, 28, 0.05), 0 1px 2px rgba(42, 35, 28, 0.03);
+  --wishly-shadow-md: 0 4px 16px rgba(42, 35, 28, 0.07), 0 1px 4px rgba(42, 35, 28, 0.03);
+  --wishly-shadow-lg: 0 12px 32px rgba(42, 35, 28, 0.09), 0 2px 8px rgba(42, 35, 28, 0.03);
+  --wishly-shadow-xl: 0 20px 48px rgba(42, 35, 28, 0.11), 0 4px 12px rgba(42, 35, 28, 0.04);
 
   /* Precise Structural Radii — tightened for cleaner look */
   --wishly-radius-xs: 3px;

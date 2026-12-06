@@ -1,399 +1,182 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getTemplateById } from '../templates/templateRegistry.js';
-import { getWish, APP_BASE_URL } from '../services/api.js';
-import PhotoLightbox from '../components/PhotoLightbox.jsx';
+import { getWish } from '../services/api.js';
 import LoadingScreen from '../components/LoadingScreen.jsx';
 
 export function GeneratedWish() {
   const { projectId } = useParams();
   const [wish, setWish] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [errorType, setErrorType] = useState(null); // 'not-found' | 'network' | null
-  const [isOpened, setIsOpened] = useState(false);
-  const [isOpeningAnim, setIsOpeningAnim] = useState(false);
-  const [lightboxState, setLightboxState] = useState({ isOpen: false, index: 0 });
-  const [copied, setCopied] = useState(false);
-
-  // Fetch wish data
-  const loadWishData = async () => {
-    setLoading(true);
-    setErrorType(null);
-
-    // 1. Fetch from backend API
-    try {
-      const response = await getWish(projectId);
-      if (response?.wish) {
-        setWish(response.wish);
-        setLoading(false);
-        updateDocumentTitle(response.wish);
-        return;
-      }
-    } catch (apiErr) {
-      console.warn('API getWish call failed:', apiErr.message);
-      if (apiErr.message?.includes('Failed to fetch') || apiErr.message?.includes('NetworkError')) {
-        setErrorType('network');
-      }
-    }
-
-    // 2. Fallback to localStorage (for instant offline creator preview)
-    try {
-      const localSaved = localStorage.getItem(`wishly_project_${projectId}`);
-      if (localSaved) {
-        const parsed = JSON.parse(localSaved);
-        setWish(parsed);
-        setErrorType(null);
-        setLoading(false);
-        updateDocumentTitle(parsed);
-        return;
-      }
-    } catch (localErr) {
-      console.warn('Local draft parsing error:', localErr);
-    }
-
-    // 3. Not found
-    setErrorType((prev) => prev || 'not-found');
-    setLoading(false);
-  };
+  const [errorType, setErrorType] = useState(null);
+  const [isBrokenSeal, setIsBrokenSeal] = useState(false);
+  const [rsvpStatus, setRsvpStatus] = useState(null);
 
   useEffect(() => {
+    const fetchWish = async () => {
+      setLoading(true);
+      try {
+        const response = await getWish(projectId);
+        if (response?.wish) {
+          setWish(response.wish);
+          setLoading(false);
+          return;
+        }
+      } catch (err) {
+        console.warn('API error, checking localStorage:', err);
+      }
+
+      try {
+        const local = localStorage.getItem(`wishly_project_${projectId}`);
+        if (local) {
+          setWish(JSON.parse(local));
+          setLoading(false);
+          return;
+        }
+      } catch (e) {}
+
+      setErrorType('not-found');
+      setLoading(false);
+    };
+
     if (projectId) {
-      loadWishData();
+      fetchWish();
     }
   }, [projectId]);
 
-  // Set personalized document title
-  const updateDocumentTitle = (wishData) => {
-    if (!wishData) return;
-    const name = wishData.recipientName || 'Someone Special';
-    const occ = wishData.occasion;
-    let titleStr = '';
-
-    if (occ === 'birthday') titleStr = `Happy Birthday, ${name} ✨ | Wishly`;
-    else if (occ === 'anniversary') titleStr = `Our Anniversary ❤️ | Wishly`;
-    else if (occ === 'graduation') titleStr = `Congratulations, ${name} 🎓 | Wishly`;
-    else if (occ === 'valentines') titleStr = `For My Valentine, ${name} 💖 | Wishly`;
-    else if (occ === 'farewell') titleStr = `Until We Meet Again, ${name} 👋 | Wishly`;
-    else if (occ === 'congratulations') titleStr = `Congratulations, ${name} 🎉 | Wishly`;
-    else if (occ === 'just-because') titleStr = `Thinking of You, ${name} 🌸 | Wishly`;
-    else titleStr = `A Special Wishly for ${name} ✨`;
-
-    document.title = titleStr;
-  };
-
-  // Open Gift Ceremony Handler
-  const handleOpenGift = () => {
-    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
-      setIsOpened(true);
-      return;
-    }
-
-    setIsOpeningAnim(true);
-    setTimeout(() => {
-      setIsOpened(true);
-    }, 900);
-  };
-
-  // Sharing Actions
-  const handleCopyLink = () => {
-    const baseUrl = APP_BASE_URL.replace(/\/$/, '');
-    const shareUrl = `${baseUrl}/w/${projectId}`;
-    navigator.clipboard.writeText(shareUrl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
-  };
-
-  const getWhatsAppMessage = () => {
-    const baseUrl = APP_BASE_URL.replace(/\/$/, '');
-    const shareUrl = `${baseUrl}/w/${projectId}`;
-    const occ = wish?.occasion;
-
-    if (occ === 'birthday') return `I made something special for you 🎂✨ Open your Wishly: ${shareUrl}`;
-    if (occ === 'anniversary') return `I made a little something for us ❤️ Open it here: ${shareUrl}`;
-    if (occ === 'graduation') return `Your achievement deserves a little celebration 🎓✨ Open this: ${shareUrl}`;
-    if (occ === 'valentines') return `A little piece of my heart for you ❤️ Open it here: ${shareUrl}`;
-    if (occ === 'farewell') return `A collection of our fondest memories 👋✨ Open this: ${shareUrl}`;
-    if (occ === 'congratulations') return `So proud of your achievement! 🎉✨ Open your Wishly: ${shareUrl}`;
-    return `Just a little reminder that you are special 🌸✨ Open it here: ${shareUrl}`;
-  };
-
-  const handleWhatsAppShare = () => {
-    const text = getWhatsAppMessage();
-    const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
-  };
-
-  const handleNativeShare = async () => {
-    const baseUrl = APP_BASE_URL.replace(/\/$/, '');
-    const shareUrl = `${baseUrl}/w/${projectId}`;
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: `A special Wishly for ${wish?.recipientName || 'you'} ✨`,
-          text: `A personalized celebration mini-website:`,
-          url: shareUrl
-        });
-      } catch (e) {}
-    } else {
-      handleCopyLink();
-    }
-  };
-
-  // 1. Loading State
   if (loading) {
-    return (
-      <LoadingScreen
-        title="Preparing something special..."
-        subtitle="Unwrapping your personalized keepsake ✨"
-        fullScreen={true}
-      />
-    );
+    return <LoadingScreen title="Unsealing note..." subtitle="Preparing your keepsake experience ✨" />;
   }
 
-  // 2. Error States
   if (errorType || !wish) {
-    if (errorType === 'network') {
-      return (
-        <div className="generated-wish-error-screen">
-          <div className="error-card not-found-card text-center">
-            <div className="not-found-image-wrap connection-error-wrap" style={{ margin: '0 auto 1.2rem' }}>
-              <div className="not-found-glow-halo"></div>
-              <img src="/connection-error.png" alt="Connection Lost" className="not-found-illustration connection-error-illustration" />
-              <span className="not-found-float-sparkle sparkle-1">📡</span>
-              <span className="not-found-float-sparkle sparkle-2">💔</span>
-            </div>
-            <span className="not-found-tag">CONNECTION ISSUE</span>
-            <h2>Couldn't load this Wishly.</h2>
-            <p>Please check your connection and try again.</p>
-            <div className="error-actions not-found-actions">
-              <button type="button" className="btn btn-primary btn-lg pulse-glow" onClick={loadWishData}>
-                Try Again ↻
-              </button>
-              <Link to="/" className="btn btn-secondary btn-lg">
-                ← Return Home
-              </Link>
-            </div>
-          </div>
-        </div>
-      );
-    }
-
     return (
-      <div className="generated-wish-error-screen">
-        <div className="error-card not-found-card text-center">
-          <div className="not-found-image-wrap" style={{ margin: '0 auto 1.2rem' }}>
-            <div className="not-found-glow-halo"></div>
-            <img src="/404.png" alt="Wishly Not Found" className="not-found-illustration" />
-            <span className="not-found-float-sparkle sparkle-1">✨</span>
-            <span className="not-found-float-sparkle sparkle-2">💭</span>
-          </div>
-          <span className="not-found-tag">404 • NOT FOUND</span>
-          <h2>Oops — this Wishly seems to have wandered off.</h2>
-          <p>The link might be incorrect or the keepsake has expired.</p>
-          <div className="error-actions not-found-actions">
-            <Link to="/" className="btn btn-primary btn-lg pulse-glow">
-              ← Return to Wishly
-            </Link>
-            <Link to="/templates" className="btn btn-secondary btn-lg">
-              Explore Templates ✨
-            </Link>
-          </div>
-        </div>
+      <div className="min-h-screen flex flex-col items-center justify-center bg-light-surface text-light-on-surface font-body p-4 text-center">
+        <h1 className="font-headline text-3xl font-semibold mb-2">Note Not Found</h1>
+        <p className="text-sm text-light-on-surface-variant mb-6">This keepsake link may have expired or been removed.</p>
+        <Link to="/" className="rounded-full bg-light-primary px-8 py-3 text-light-on-primary font-bold text-sm shadow-sm">
+          Return Home
+        </Link>
       </div>
     );
   }
 
-  // 3. Retrieve template from Central Registry
   const template = getTemplateById(wish.templateId);
+  const recipientName = wish.recipientName || 'Clara & Julian';
+  const senderName = wish.senderName || 'Elena & Marcus';
+  const message = wish.message || 'Counting down the days until we raise a glass together...';
+  const photos = Array.isArray(wish.photos) ? wish.photos : ['https://images.unsplash.com/photo-1519741497674-611481863552?w=800&auto=format&fit=crop&q=80'];
 
-  if (!template) {
-    return (
-      <div className="generated-wish-error-screen">
-        <div className="error-card not-found-card text-center">
-          <div className="not-found-image-wrap template-not-found-wrap" style={{ margin: '0 auto 1.2rem' }}>
-            <div className="not-found-glow-halo"></div>
-            <img src="/template-not-found.png" alt="Template Not Found" className="not-found-illustration template-not-found-illustration" />
-            <span className="not-found-float-sparkle sparkle-1">💌</span>
-            <span className="not-found-float-sparkle sparkle-2">✈️</span>
-          </div>
-          <span className="not-found-tag">TEMPLATE UNAVAILABLE</span>
-          <h2>Template Not Available</h2>
-          <p>The design for this Wishly could not be loaded or has been retired.</p>
-          <div className="error-actions not-found-actions">
-            <Link to="/templates" className="btn btn-primary btn-lg">
-              Browse 35 Designs ✨
-            </Link>
-            <Link to="/" className="btn btn-secondary btn-lg">
-              ← Return Home
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  return (
+    <div className="min-h-screen flex flex-col justify-between bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-surface-variant selection:text-light-primary">
+      <main className="flex-1 py-12 md:py-16">
+        <div className="mx-auto max-w-4xl px-4">
 
-  // Normalize photos array
-  const rawPhotos = Array.isArray(wish.photos) ? wish.photos : [];
-  const normalizedPhotoObjects = rawPhotos
-    .map((p) => {
-      if (typeof p === 'string') return { url: p, caption: '' };
-      if (typeof p === 'object' && p !== null && p.url) return { url: p.url, caption: p.caption || '' };
-      return null;
-    })
-    .filter(Boolean);
+          {/* Stage 1: Wax-Sealed Envelope Arrival */}
+          {!isBrokenSeal ? (
+            <section className="rounded-2xl border border-light-outline-variant bg-light-surface-container-low p-8 md:p-16 text-center shadow-sm">
+              <span className="font-bold text-xs uppercase tracking-widest text-light-secondary font-label">A Private Keepsake For</span>
+              <h1 className="mt-2 font-headline text-3xl md:text-5xl text-light-on-surface font-semibold">{recipientName}</h1>
+              <p className="mt-2 text-sm text-light-on-surface-variant">Sent with warmth by {senderName}</p>
 
-  const normalizedPhotoUrls = normalizedPhotoObjects.map((p) => p.url);
+              <div className="my-10">
+                <img
+                  src="/hero-stationery.png"
+                  alt="Sealed Pure Note cream envelope with wax seal"
+                  className="mx-auto w-full max-w-md object-contain rounded-xl shadow-sm"
+                />
+              </div>
 
-  // Combined template payload
-  const templateData = {
-    recipientName: wish.recipientName,
-    senderName: wish.senderName,
-    message: wish.message,
-    photos: normalizedPhotoUrls,
-    photoObjects: normalizedPhotoObjects,
-    ...(wish.customData || {})
-  };
+              <button
+                type="button"
+                onClick={() => setIsBrokenSeal(true)}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary px-8 py-3.5 text-light-on-primary font-bold text-sm transition-colors hover:bg-light-primary-container shadow-sm"
+              >
+                <span className="material-symbols-outlined text-lg">drafts</span>
+                <span>Break the Wax Seal</span>
+              </button>
+            </section>
+          ) : (
+            /* Stage 2: Unfolded Letter, Memories & RSVP */
+            <section className="flex flex-col gap-12">
+              <article className="rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-8 md:p-16 text-center shadow-sm">
+                <span className="font-bold text-xs uppercase tracking-widest text-light-secondary font-label">Keepsake Letter</span>
+                <h2 className="mt-2 font-headline text-2xl md:text-4xl text-light-on-surface font-semibold">Dearest {recipientName},</h2>
+                <p className="mx-auto mt-6 max-w-prose text-base md:text-lg text-light-on-surface-variant leading-relaxed text-pretty">
+                  {message}
+                </p>
+                <p className="mt-8 font-headline italic text-xl text-light-primary font-semibold">
+                  With all our love, {senderName}
+                </p>
 
-  // 4. Initial Cinematic Unboxing Opening Screen
-  if (!isOpened) {
-    return (
-      <div className={`unboxing-stage ${isOpeningAnim ? 'unboxing-burst-anim' : ''}`}>
-        {/* Ambient floating dust particles */}
-        <div className="ambient-particles" aria-hidden="true">
-          <span className="particle p1">✦</span>
-          <span className="particle p2">✨</span>
-          <span className="particle p3">✦</span>
-          <span className="particle p4">✨</span>
-          <span className="particle p5">✦</span>
-        </div>
+                <div className="mt-10 grid grid-cols-1 gap-6 border-t border-light-outline-variant pt-8 sm:grid-cols-3">
+                  <div>
+                    <span className="font-bold text-xs text-light-secondary font-label">Occasion</span>
+                    <p className="mt-1 font-headline text-lg text-light-on-surface font-semibold capitalize">{wish.occasion}</p>
+                  </div>
+                  <div>
+                    <span className="font-bold text-xs text-light-secondary font-label">Keepsake</span>
+                    <p className="mt-1 font-headline text-lg text-light-on-surface font-semibold">Pure Note</p>
+                  </div>
+                  <div>
+                    <span className="font-bold text-xs text-light-secondary font-label">Status</span>
+                    <p className="mt-1 font-headline text-lg text-light-on-surface font-semibold">Delivered</p>
+                  </div>
+                </div>
+              </article>
 
-        <div className="unboxing-card">
-          <div className="unboxing-wax-seal" aria-hidden="true">
-            <span>✦</span>
-            <div className="seal-pulse-glow"></div>
-          </div>
+              {/* Photo Memories */}
+              {photos.length > 0 && (
+                <div className="rounded-2xl border border-light-outline-variant bg-light-surface-container-low p-8">
+                  <h3 className="mb-6 text-center font-headline text-2xl text-light-on-surface font-semibold">Shared Memories</h3>
+                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    {photos.map((photoUrl, idx) => (
+                      <figure key={idx} className="overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-2 shadow-sm">
+                        <img src={typeof photoUrl === 'string' ? photoUrl : photoUrl.url} alt={`Memory ${idx + 1}`} className="aspect-[4/3] w-full rounded-lg object-cover" />
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              )}
 
-          <span className="unboxing-eyebrow">✦ A LITTLE SOMETHING FOR YOU</span>
-
-          <h1 className="unboxing-title">
-            Someone made something<br />
-            <em>special for you.</em>
-          </h1>
-
-          <p className="unboxing-subtitle-text">
-            A few words, memories, and moments —<br />
-            made just for you.
-          </p>
-
-          {wish.senderName && (
-            <p className="unboxing-sender-note">
-              From: <strong>{wish.senderName}</strong>
-            </p>
+              {/* Interactive RSVP Card */}
+              <div className="rounded-2xl border border-light-outline-variant bg-light-surface-variant p-8 md:p-12 text-center shadow-sm">
+                <h3 className="font-headline text-2xl text-light-on-surface font-semibold">Kindly Reply</h3>
+                <p className="mt-2 text-sm text-light-on-surface-variant">Let us know if you will be joining the celebration.</p>
+                
+                {!rsvpStatus ? (
+                  <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => setRsvpStatus('Joyfully Accepts')}
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary px-8 py-3 text-light-on-primary font-bold text-sm transition-colors hover:bg-light-primary-container shadow-sm"
+                    >
+                      <span>Joyfully Accepts</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRsvpStatus('Regretfully Declines')}
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-8 py-3 text-light-primary font-bold text-sm transition-colors hover:bg-light-surface-container-low shadow-sm"
+                    >
+                      <span>Regretfully Declines</span>
+                    </button>
+                  </div>
+                ) : (
+                  <div className="mt-6 p-4 rounded-xl bg-light-surface text-light-primary font-bold text-sm">
+                    Thank you — your RSVP ("{rsvpStatus}") has been recorded.
+                  </div>
+                )}
+              </div>
+            </section>
           )}
 
-          <div className="unboxing-action-wrap">
-            <button
-              type="button"
-              className="btn btn-primary btn-lg unboxing-open-btn pulse-glow"
-              onClick={handleOpenGift}
-              autoFocus
-            >
-              Open Your Wishly ✨
-            </button>
-          </div>
         </div>
-      </div>
-    );
-  }
-
-  // 5. Full Revealed Personalized Mini-Website
-  return (
-    <div className={`generated-wish-page wish-reveal-animation occasion-theme-${wish.occasion || 'birthday'}`}>
-      {/* Toast Notification */}
-      {copied && (
-        <div className="wishly-toast-notification animate-fade-in" role="status">
-          ✓ Wishly link copied ✨
-        </div>
-      )}
-
-      {/* Photo Lightbox with Gallery Navigation */}
-      {lightboxState.isOpen && (
-        <PhotoLightbox
-          photos={normalizedPhotoObjects}
-          currentIndex={lightboxState.index}
-          onClose={() => setLightboxState({ isOpen: false, index: 0 })}
-          onIndexChange={(newIndex) => setLightboxState({ isOpen: true, index: newIndex })}
-        />
-      )}
-
-      {/* Main Personalized Story Canvas */}
-      <main
-        className="generated-wish-canvas"
-        onClick={(e) => {
-          if (e.target.tagName === 'IMG' && e.target.src) {
-            const clickedSrc = e.target.src;
-            const foundIdx = normalizedPhotoObjects.findIndex((p) => p.url === clickedSrc);
-            setLightboxState({
-              isOpen: true,
-              index: foundIdx >= 0 ? foundIdx : 0
-            });
-          }
-        }}
-      >
-        {React.createElement(template.component, {
-          data: templateData
-        })}
       </main>
 
-      {/* Recipient Closing & Viral Sharing Section */}
-      <footer className="recipient-footer-section">
-        <div className="recipient-closing-card text-center">
-          <span className="closing-heart-sparkle">❤️</span>
-          <h3 className="closing-sentiment-text">And that's your little Wishly.</h3>
-          <p className="closing-sub-text">Made especially for you.</p>
-
-          {wish.senderName && (
-            <span className="closing-signature-text">— With love, {wish.senderName}</span>
-          )}
-
-          <div className="recipient-share-container">
-            <p className="pass-feeling-text">Want to pass the feeling along?</p>
-            <div className="recipient-share-bar">
-              <button
-                type="button"
-                className="btn btn-whatsapp btn-sm"
-                onClick={handleWhatsAppShare}
-              >
-                💬 WhatsApp
-              </button>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                onClick={handleNativeShare}
-              >
-                ♡ Share this Wishly
-              </button>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                onClick={handleCopyLink}
-              >
-                {copied ? '✓ Link Copied' : 'Copy Link'}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Subtle Watermark & CTA */}
-        <div className="recipient-watermark-note text-center">
-          <p className="watermark-tagline">
-            ✦ <strong>Wishly</strong> — <em>Wishes, made personal.</em>
-          </p>
-          <Link to="/templates" className="watermark-create-cta">
-            Make one for someone special →
-          </Link>
-        </div>
+      {/* Footer */}
+      <footer className="border-t border-light-outline-variant bg-light-surface py-6 text-center">
+        <p className="text-xs text-light-on-surface-variant">
+          Crafted with <Link to="/" className="font-bold text-light-primary hover:underline">Pure Note</Link> · Every feeling deserves a beautiful note.
+        </p>
       </footer>
     </div>
   );

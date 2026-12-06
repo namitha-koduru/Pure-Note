@@ -5,8 +5,8 @@ let isConnected = false;
 export const connectDB = async () => {
   const uri = process.env.MONGODB_URI;
 
-  if (!uri || uri.trim() === '') {
-    console.log('ℹ️  No MONGODB_URI provided in .env. Running with local development store fallback.');
+  if (!uri || uri.trim() === '' || uri.includes('example.mongodb.net') || uri.includes('<username>')) {
+    console.log('ℹ️  No valid MONGODB_URI provided (using placeholder/empty). Running with local development store fallback.');
     return false;
   }
 

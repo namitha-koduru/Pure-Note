@@ -8,14 +8,14 @@ export function TemplatePreview() {
   const { templateId } = useParams();
   const navigate = useNavigate();
   const template = getTemplateById(templateId);
-  const [deviceMode, setDeviceMode] = useState('desktop'); // 'desktop' | 'mobile'
+  const [deviceMode, setDeviceMode] = useState('desktop');
 
   if (!template) {
     return (
       <TemplateNotFound
         title="We couldn't find this template to preview."
         description={`The template "${templateId || 'unknown'}" does not exist or may have been updated.`}
-        suggestedAction={{ to: "/templates", label: "Explore All 35 Templates ✨" }}
+        suggestedAction={{ to: "/templates", label: "Explore All Templates ✨" }}
       />
     );
   }
@@ -23,92 +23,71 @@ export function TemplatePreview() {
   const occasion = getOccasionById(template.occasion);
 
   return (
-    <div className="template-preview-page">
-      {/* Top Preview Bar */}
-      <header className="preview-topbar">
-        <div className="container preview-topbar-inner">
-          <div className="preview-topbar-left">
-            <Link to={template.occasion ? `/templates/${template.occasion}` : '/templates'} className="back-link">
-              ← Back to {occasion ? occasion.name : 'Templates'}
+    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased">
+      {/* Contextual Preview Bar */}
+      <header className="sticky top-0 z-40 border-b border-light-outline-variant bg-light-surface">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-4">
+          <div className="flex items-center gap-4">
+            <Link to="/templates" className="inline-flex items-center gap-1 font-bold text-sm text-light-primary hover:underline">
+              <span className="material-symbols-outlined text-lg">arrow_back</span>
+              <span>Back to Gallery</span>
             </Link>
-            <div className="preview-title-wrap">
-              <span className="preview-occasion-pill" style={{ backgroundColor: `${template.previewColor}15`, color: template.previewColor }}>
-                {occasion ? occasion.icon : '✨'} {template.name}
-              </span>
-              <span className="preview-tagline-text">{template.description}</span>
+            <span className="hidden sm:inline text-light-outline-variant" aria-hidden="true">|</span>
+            <div className="hidden sm:flex flex-col">
+              <span className="font-bold text-xs text-light-secondary font-label">Template Preview · {occasion?.name || 'Stationery'}</span>
+              <h1 className="font-headline text-lg text-light-on-surface font-semibold">{template.name}</h1>
             </div>
           </div>
 
-          <div className="preview-topbar-center">
-            {/* Device Frame Viewport Switcher */}
-            <div className="device-switcher" role="group" aria-label="Device viewport preview">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest p-1">
               <button
                 type="button"
-                className={`device-btn ${deviceMode === 'desktop' ? 'active' : ''}`}
                 onClick={() => setDeviceMode('desktop')}
-                title="Desktop View (Wide)"
+                className={`rounded-full px-4 py-1.5 font-bold text-xs transition-colors ${deviceMode === 'desktop' ? 'bg-light-primary text-light-on-primary' : 'text-light-on-surface-variant hover:text-light-primary'}`}
               >
-                🖥️ Desktop
+                Desktop
               </button>
               <button
                 type="button"
-                className={`device-btn ${deviceMode === 'mobile' ? 'active' : ''}`}
                 onClick={() => setDeviceMode('mobile')}
-                title="Mobile View (Phone)"
+                className={`rounded-full px-4 py-1.5 font-bold text-xs transition-colors ${deviceMode === 'mobile' ? 'bg-light-primary text-light-on-primary' : 'text-light-on-surface-variant hover:text-light-primary'}`}
               >
-                📱 Mobile
+                Mobile
               </button>
             </div>
-          </div>
 
-          <div className="preview-topbar-right">
             <button
               type="button"
-              className="btn btn-primary pulse-glow"
               onClick={() => navigate(`/customize/${template.id}`)}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary px-6 py-2.5 text-light-on-primary font-bold text-sm transition-colors hover:bg-light-primary-container shadow-sm"
             >
-              Use This Template ✨
+              <span>Customize Note</span>
             </button>
           </div>
         </div>
       </header>
 
       {/* Main Preview Stage */}
-      <main className="preview-stage-container">
-        <div className={`preview-browser-frame frame-${deviceMode}`}>
-          <div className="browser-chrome">
-            <div className="browser-dots">
-              <span className="dot dot-red"></span>
-              <span className="dot dot-yellow"></span>
-              <span className="dot dot-green"></span>
+      <main className="flex-1 py-12 md:py-16">
+        <div className={`mx-auto px-4 transition-all duration-300 ${deviceMode === 'mobile' ? 'max-w-md' : 'max-w-6xl'}`}>
+          <div className="overflow-hidden rounded-2xl border border-light-outline-variant bg-light-surface shadow-md">
+            <div className="bg-light-surface-container border-b border-light-outline-variant px-4 py-2 flex items-center justify-between text-xs text-light-on-surface-variant">
+              <div className="flex items-center gap-1.5">
+                <span className="h-3 w-3 rounded-full bg-red-400"></span>
+                <span className="h-3 w-3 rounded-full bg-amber-400"></span>
+                <span className="h-3 w-3 rounded-full bg-green-400"></span>
+              </div>
+              <span className="font-mono text-xs">purenote.app/preview/{template.id}</span>
+              <span className="inline-flex items-center gap-1 font-bold text-success">● LIVE</span>
             </div>
-            <div className="browser-address-bar">
-              <span className="lock-icon">🔒</span>
-              <span className="url-text">wishly.app/preview/{template.id}</span>
-            </div>
-            <div className="browser-status">
-              <span className="live-dot"></span> LIVE PREVIEW
+
+            <div className="p-4 sm:p-8 bg-light-surface">
+              {React.createElement(template.component, {
+                data: template.defaultData
+              })}
             </div>
           </div>
-
-          <div className="browser-canvas">
-            {/* Render the actual template component with its default realistic data */}
-            {React.createElement(template.component, {
-              data: template.defaultData
-            })}
-          </div>
-        </div>
-
-        {/* Floating Quick Action CTA on Bottom of screen */}
-        <div className="preview-bottom-cta">
-          <span>Love this layout? Personalize it in seconds!</span>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => navigate(`/customize/${template.id}`)}
-          >
-            Customize This Template ✨
-          </button>
         </div>
       </main>
     </div>

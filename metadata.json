@@ -1,0 +1,7 @@
+{
+  "name": "Pure Note",
+  "description": "Every feeling deserves a beautiful note. Create exquisite personalized celebration websites and invitation cards for weddings, birthdays, anniversaries, and special moments.",
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

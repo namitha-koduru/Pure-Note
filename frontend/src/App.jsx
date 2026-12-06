@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
@@ -10,6 +10,14 @@ import TemplatePreview from './pages/TemplatePreview.jsx';
 import Customize from './pages/Customize.jsx';
 import GeneratedWish from './pages/GeneratedWish.jsx';
 import NotFound from './pages/NotFound.jsx';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
+  return null;
+}
 
 // Layout wrapper to conditionally show Navbar & Footer
 function AppLayout() {
@@ -29,10 +37,11 @@ function AppLayout() {
 
   return (
     <div className="app-wrapper">
+      <ScrollToTop />
       {!isRecipientPage && !isStudioOrPreview && <Navbar />}
 
       <main className="main-content">
-        <Suspense fallback={<LoadingScreen title="Loading Wishly..." subtitle="Preparing your experience ✨" />}>
+        <Suspense fallback={<LoadingScreen title="Loading Pure Note..." subtitle="Preparing your stationery experience ✨" />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/occasions" element={<Templates />} />

@@ -3,33 +3,33 @@ import { Link } from 'react-router-dom';
 
 export function NotFound() {
   return (
-    <div className="not-found-page">
-      <div className="container not-found-container">
-        <div className="not-found-card text-center">
-          {/* 3D 404 Question Envelope Illustration */}
-          <div className="not-found-image-wrap">
-            <div className="not-found-glow-halo"></div>
-            <img src="/404.png" alt="404 Page Not Found" className="not-found-illustration" />
-            <span className="not-found-float-sparkle sparkle-1">✨</span>
-            <span className="not-found-float-sparkle sparkle-2">💭</span>
-          </div>
+    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased">
+      <main className="flex flex-1 items-center justify-center py-16 md:py-24">
+        <div className="mx-auto max-w-xl px-4 text-center">
+          <div className="rounded-2xl border border-light-outline-variant bg-light-surface-container-low p-8 md:p-16 shadow-sm">
+            <span className="font-bold text-xs uppercase tracking-widest text-light-secondary font-label">Error 404 · Unsealed Address</span>
+            <h1 className="mt-3 font-headline text-2xl sm:text-3xl md:text-4xl text-light-on-surface font-semibold text-balance">This note could not be found.</h1>
+            <p className="mx-auto mt-4 max-w-prose text-sm sm:text-base text-light-on-surface-variant leading-relaxed text-pretty">
+              The keepsake link may have a typo or has been retired by its sender. Return home or browse our stationery gallery to craft a new note.
+            </p>
 
-          <span className="not-found-tag">404 • LOST IN THE CLOUDS</span>
-          <h1 className="not-found-title">This wish seems to have wandered off.</h1>
-          <p className="not-found-desc">
-            The page or keepsake you are looking for might have been moved, renamed, or never existed in the first place.
-          </p>
-
-          <div className="not-found-actions">
-            <Link to="/" className="btn btn-primary btn-lg">
-              ← Return Home
-            </Link>
-            <Link to="/templates" className="btn btn-secondary btn-lg">
-              Explore 35 Designs ✨
-            </Link>
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+              <Link
+                to="/"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary px-8 py-3.5 text-light-on-primary font-bold text-sm transition-colors hover:bg-light-primary-container shadow-sm"
+              >
+                <span>Return Home</span>
+              </Link>
+              <Link
+                to="/templates"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-8 py-3.5 text-light-primary font-bold text-sm transition-colors hover:bg-light-surface-variant shadow-sm"
+              >
+                <span>Browse Templates</span>
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

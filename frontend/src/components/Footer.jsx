@@ -7,21 +7,32 @@ export function Footer() {
       <div className="container footer-container">
         <div className="footer-brand">
           <div className="footer-logo">
-            <img src="/logo.png" alt="Wishly" className="footer-logo-img" />
-            <span className="brand-text">Wishly</span>
+            <img src="/logo.png" alt="Pure Note" className="footer-logo-img" />
+            <span className="brand-text">Pure Note</span>
           </div>
-          <p className="footer-tagline">Make moments special.</p>
+          <p className="footer-tagline">Every feeling deserves a beautiful note.</p>
           <p className="footer-desc">
-            The internet's little way of saying I care. Create beautiful, shareable keepsake websites for every milestone, celebration, and heartfelt human moment.
+            An exquisite digital stationery & invitation publishing atelier. Create breathtaking personalized celebration websites and invitation cards for weddings, birthdays, anniversaries, and special human milestones.
           </p>
         </div>
 
         <div className="footer-links-col">
           <h4>Explore</h4>
           <ul>
-            <li><a href="/#occasions">Occasions</a></li>
-            <li><Link to="/templates">All 35 Templates</Link></li>
+            <li><a href="/#occasions">Collections</a></li>
+            <li><Link to="/templates">Invitation Cards & Templates</Link></li>
             <li><a href="/#how-it-works">How It Works</a></li>
+          </ul>
+        </div>
+
+        <div className="footer-links-col">
+          <h4>Invitations</h4>
+          <ul>
+            <li><Link to="/templates">💒 Wedding Invitation</Link></li>
+            <li><Link to="/templates">🎂 Birthday Invitation</Link></li>
+            <li><Link to="/templates">💍 Anniversary Celebration</Link></li>
+            <li><Link to="/templates">🎉 Party Invitation</Link></li>
+            <li><Link to="/templates">☕ Get Together</Link></li>
           </ul>
         </div>
 
@@ -34,29 +45,12 @@ export function Footer() {
             <li><Link to="/templates/valentines">❤️ Valentine's</Link></li>
           </ul>
         </div>
-
-        <div className="footer-links-col">
-          <h4>Community</h4>
-          <ul>
-            <li>
-              <a
-                href="https://github.com/namitha-koduru/Wishly"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                ⭐ Star on GitHub
-              </a>
-            </li>
-            <li><Link to="/templates">Create a Wish</Link></li>
-            <li><a href="#about" onClick={(e) => e.preventDefault()}>About Wishly</a></li>
-          </ul>
-        </div>
       </div>
 
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
-          <p>&copy; {new Date().getFullYear()} Wishly. All rights reserved. Wishes, made personal.</p>
-          <p className="footer-secondary-note">Designed with care for human moments.</p>
+          <p>&copy; {new Date().getFullYear()} Pure Note. All rights reserved. Every feeling deserves a beautiful note.</p>
+          <p className="footer-secondary-note">Crafted with luxury stationery design.</p>
         </div>
       </div>
     </footer>

@@ -53,6 +53,37 @@ export async function uploadImages(files, occasion = 'general') {
 }
 
 /**
+ * Upload a recorded video Blob or video File to Cloudinary via backend upload endpoint
+ * @param {Blob|File} videoFile - Video Blob or File object
+ * @param {string} [occasion='birthday'] - Occasion category
+ * @returns {Promise<{success: boolean, video: {url: string, publicId: string, duration?: number, format?: string}}>}
+ */
+export async function uploadVideo(videoFile, occasion = 'birthday') {
+  try {
+    const formData = new FormData();
+    const fileName = videoFile.name || `recorded_${Date.now()}.webm`;
+    formData.append('video', videoFile, fileName);
+    formData.append('occasion', occasion);
+
+    const response = await fetch(`${API_BASE_URL}/uploads/video`, {
+      method: 'POST',
+      body: formData
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || `Failed to upload video (${response.status})`);
+    }
+
+    return data;
+  } catch (error) {
+    console.error('API uploadVideo error:', error);
+    throw error;
+  }
+}
+
+/**
  * Delete an uploaded image from Cloudinary
  * @param {string} publicId
  * @returns {Promise<{success: boolean, message: string}>}
@@ -132,6 +163,7 @@ export async function getWish(projectId) {
 export default {
   checkHealth,
   uploadImages,
+  uploadVideo,
   deleteImage,
   createWish,
   getWish,

@@ -57,7 +57,27 @@ export const handleMulterErrors = (uploadMiddleware) => {
   };
 };
 
+// Validate video file types
+const videoFileFilter = (req, file, cb) => {
+  const allowedMimeTypes = ['video/mp4', 'video/webm', 'video/quicktime', 'video/ogg', 'video/x-matroska', 'video/avi'];
+  if (allowedMimeTypes.includes(file.mimetype) || file.mimetype.startsWith('video/')) {
+    cb(null, true);
+  } else {
+    cb(new Error('Only standard video files (MP4, WebM, QuickTime) are allowed'), false);
+  }
+};
+
+// Multer instance for videos (50MB limit)
+export const videoUpload = multer({
+  storage,
+  fileFilter: videoFileFilter,
+  limits: {
+    fileSize: 50 * 1024 * 1024 // 50MB per video
+  }
+});
+
 export default {
   upload,
+  videoUpload,
   handleMulterErrors
 };

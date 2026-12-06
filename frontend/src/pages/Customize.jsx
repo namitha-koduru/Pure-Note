@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getTemplateById } from '../templates/templateRegistry.js';
 import { getOccasionById } from '../data/occasions.js';
-import { createWish, uploadImages, APP_BASE_URL } from '../services/api.js';
+import { createWish, uploadImages, uploadVideo, APP_BASE_URL } from '../services/api.js';
 import PhotoUploader from '../components/PhotoUploader.jsx';
 import TimelineEditor from '../components/TimelineEditor.jsx';
 import ReasonsEditor from '../components/ReasonsEditor.jsx';
@@ -63,6 +63,7 @@ export function Customize() {
       teamName: template.defaultData?.teamName || '',
       achievement: template.defaultData?.achievement || '',
       surpriseMessage: template.defaultData?.surpriseMessage || '',
+      videoUrl: template.defaultData?.videoUrl || '',
       reasons: template.defaultData?.reasons ? [...template.defaultData.reasons] : [
         'The contagious smile that brightens any day.',
         'Your kindness and thoughtful care for others.',
@@ -121,6 +122,7 @@ export function Customize() {
         teamName: formData.teamName,
         achievement: formData.achievement,
         surpriseMessage: formData.surpriseMessage,
+        videoUrl: formData.videoUrl,
         reasons: formData.reasons,
         timeline: formData.timeline,
         milestones: formData.milestones
@@ -326,6 +328,7 @@ export function Customize() {
           teamName: formData.teamName,
           achievement: formData.achievement,
           surpriseMessage: formData.surpriseMessage,
+          videoUrl: formData.videoUrl,
           reasons: formData.reasons,
           timeline: formData.timeline,
           milestones: formData.milestones
@@ -369,7 +372,8 @@ export function Customize() {
           photos: (formData.photos || []).map((p) => (typeof p === 'string' ? p : p.url)),
           customData: {
             years: formData.years,
-            date: formData.date
+            date: formData.date,
+            videoUrl: formData.videoUrl
           }
         };
 
@@ -448,6 +452,7 @@ export function Customize() {
     teamName: formData.teamName,
     achievement: formData.achievement,
     surpriseMessage: formData.surpriseMessage,
+    videoUrl: formData.videoUrl,
     customData: {
       recipientName: formData.recipientName,
       senderName: formData.senderName,
@@ -461,6 +466,7 @@ export function Customize() {
       teamName: formData.teamName,
       achievement: formData.achievement,
       surpriseMessage: formData.surpriseMessage,
+      videoUrl: formData.videoUrl,
       reasons: formData.reasons,
       timeline: formData.timeline,
       milestones: formData.milestones
@@ -473,6 +479,7 @@ export function Customize() {
   const hasPhotosSection = supported.includes('photos');
   const hasTimelineSection = supported.includes('timeline') || supported.includes('milestones');
   const hasReasonsSection = supported.includes('reasons');
+  const hasVideoSection = supported.includes('videoUrl');
   const hasSpecialDetailsSection = [
     'date',
     'age',
@@ -704,6 +711,59 @@ export function Customize() {
                         reasons={formData.reasons || []}
                         onChange={(updated) => handleFieldChange('reasons', updated)}
                       />
+                    </div>
+                  )}
+
+                  {/* Video Message Section */}
+                  {hasVideoSection && (
+                    <div className="mt-4 p-4 rounded-xl border border-dashed border-[#E07A5F]/40 bg-[#FAF5F0]">
+                      <div className="flex items-center justify-between mb-2">
+                        <label className="field-label m-0 text-[#2C2523] font-semibold">
+                          📹 Recorded Video Message
+                        </label>
+                        {formData.videoUrl && (
+                          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                            ✓ Video Attached
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs text-[#6B5E59] mb-3">
+                        Record a personal video message directly from the preview pane or upload a video file below.
+                      </p>
+                      <div className="flex flex-wrap gap-2 items-center">
+                        <label className="btn btn-secondary btn-sm cursor-pointer">
+                          <span>📁 Upload Video File</span>
+                          <input
+                            type="file"
+                            accept="video/*"
+                            className="hidden"
+                            onChange={async (e) => {
+                              const file = e.target.files?.[0];
+                              if (!file) return;
+                              setUploading(true);
+                              try {
+                                const res = await uploadVideo(file, template.occasion || 'birthday');
+                                const url = res?.video?.url || URL.createObjectURL(file);
+                                handleFieldChange('videoUrl', url);
+                              } catch (err) {
+                                console.warn('Video upload fallback:', err);
+                                handleFieldChange('videoUrl', URL.createObjectURL(file));
+                              } finally {
+                                setUploading(false);
+                              }
+                            }}
+                          />
+                        </label>
+                        {formData.videoUrl && (
+                          <button
+                            type="button"
+                            className="btn-link-sm text-rose-600 text-xs"
+                            onClick={() => handleFieldChange('videoUrl', '')}
+                          >
+                            Remove Video
+                          </button>
+                        )}
+                      </div>
                     </div>
                   )}
                 </div>

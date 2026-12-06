@@ -93,18 +93,45 @@ export const TEMPLATES = [
   {
     id: 'photo-story',
     occasion: 'birthday',
-    name: 'Photo Story',
-    description: 'Editorial magazine layout highlighting life chapters and adventures.',
-    badge: 'Editorial',
-    previewColor: '#E17055',
-    supportedFields: ['recipientName', 'senderName', 'message', 'photos'],
+    name: 'A Little Journey Through Us',
+    description: 'An emotional 10-chapter digital scrapbook journey with lovely notes, timeline, memories, and self-recorded video message.',
+    badge: 'Journey 💌',
+    previewColor: '#E07A5F',
+    supportedFields: [
+      'recipientName',
+      'senderName',
+      'message',
+      'photos',
+      'timeline',
+      'reasons',
+      'videoUrl',
+      'letter',
+      'rememberCards',
+      'moreMemories'
+    ],
     defaultData: {
-      recipientName: 'Jordan',
-      senderName: 'Maya',
-      message: 'Every chapter with you is full of adventure, warmth, and laughter. Here is to making this year the best chapter yet!',
+      recipientName: 'Maya',
+      senderName: 'Elena',
+      message: 'From the quiet little moments to the wild adventures, every single memory with you has made life brighter. You bring warmth, effortless laughter, and genuine kindness wherever you go.',
+      videoUrl: '',
       photos: [
-        'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800&auto=format&fit=crop&q=80',
-        'https://images.unsplash.com/photo-1513151233558-d860c5398176?w=800&auto=format&fit=crop&q=80'
+        'https://images.unsplash.com/photo-1513151233558-d860c5398176?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=800&auto=format&fit=crop&q=80',
+        'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800&auto=format&fit=crop&q=80'
+      ],
+      timeline: [
+        { year: '2022', title: 'Where It All Began', description: 'That is when this whole story started. An unexpected meeting that became a lifelong blessing.' },
+        { year: '2023', title: 'So Many Random Conversations', description: 'Hours lost talking about everything and nothing.' },
+        { year: '2024', title: 'The Year of Unforgettable Moments', description: 'Adventures, road trips, celebrating wins, and being there for each other.' },
+        { year: '2025', title: 'More Memories Than We Can Count', description: 'Shared triumphs, quiet comforts, and endless support.' },
+        { year: '2026', title: 'And We Are Still Making Them', description: 'Celebrating another milestone birthday for you with so much more ahead.' }
+      ],
+      reasons: [
+        { id: 'love_1', title: 'Your Contagious Laugh', text: 'The kind of wholehearted laugh that makes everyone else in the room start smiling.' },
+        { id: 'love_2', title: 'Your Random Conversations', text: 'How we can jump from deep life philosophies to talking about snacks in seconds.' },
+        { id: 'love_3', title: 'Making Ordinary Days Memorable', text: 'A grocery run or a simple walk turns into an adventure whenever you are around.' },
+        { id: 'love_4', title: 'Your Genuine Kindness', text: 'The thoughtful way you care for people and make everyone feel valued and seen.' }
       ]
     },
     component: PhotoStoryTemplate
@@ -762,6 +789,16 @@ export const TEMPLATES = [
 
 // Helper functions for template querying
 export const getTemplateById = (templateId) => {
+  if (
+    templateId === 'photo-story' ||
+    templateId === 'birthday-3' ||
+    templateId === 'birthday-template-3' ||
+    templateId === 'a-little-journey' ||
+    templateId === 'journey-through-us' ||
+    templateId === 'a-little-journey-through-us'
+  ) {
+    return TEMPLATES.find((t) => t.id === 'photo-story') || TEMPLATES[2];
+  }
   if (
     templateId === 'reasons-i-love-you' ||
     templateId === 'prove-your-love' ||

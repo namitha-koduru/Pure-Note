@@ -30,32 +30,47 @@ if (isCloudinaryConfigured()) {
  * @param {Object} options - Options such as folder, tags, etc.
  * @returns {Promise<{url: string, publicId: string, width: number, height: number, format: string}>}
  */
+/**
+ * Upload a single image or video buffer directly to Cloudinary using a stream
+ * @param {Buffer} buffer - File buffer from multer
+ * @param {Object} options - Options such as folder, mimeType, resourceType, etc.
+ * @returns {Promise<{url: string, publicId: string, width?: number, height?: number, duration?: number, format: string}>}
+ */
 export const uploadToCloudinary = (buffer, options = {}) => {
   return new Promise((resolve, reject) => {
+    const isVideo = options.resourceType === 'video' || (options.mimeType && options.mimeType.startsWith('video/'));
+    const resourceType = isVideo ? 'video' : (options.resourceType || 'image');
+
     if (!isCloudinaryConfigured()) {
       // Local development fallback: generate a mock/data placeholder if Cloudinary is not yet configured
       const base64 = buffer.toString('base64');
-      const mimeType = options.mimeType || 'image/jpeg';
+      const mimeType = options.mimeType || (isVideo ? 'video/webm' : 'image/jpeg');
       const mockPublicId = `dev_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`;
       return resolve({
         url: `data:${mimeType};base64,${base64}`,
         publicId: mockPublicId,
-        width: 1200,
-        height: 800,
-        format: mimeType.split('/')[1] || 'jpg'
+        width: isVideo ? 1280 : 1200,
+        height: isVideo ? 720 : 800,
+        duration: isVideo ? 15 : undefined,
+        format: mimeType.split('/')[1] || (isVideo ? 'webm' : 'jpg')
       });
     }
 
     const folder = options.folder ? `wishly/${options.folder}` : 'wishly';
 
+    const uploadOptions = {
+      folder,
+      resource_type: resourceType
+    };
+
+    if (resourceType === 'image') {
+      uploadOptions.transformation = [
+        { quality: 'auto', fetch_format: 'auto', width: 1400, crop: 'limit' }
+      ];
+    }
+
     const uploadStream = cloudinary.uploader.upload_stream(
-      {
-        folder,
-        resource_type: 'image',
-        transformation: [
-          { quality: 'auto', fetch_format: 'auto', width: 1400, crop: 'limit' }
-        ]
-      },
+      uploadOptions,
       (error, result) => {
         if (error) {
           console.error('Cloudinary upload error:', error);
@@ -66,6 +81,7 @@ export const uploadToCloudinary = (buffer, options = {}) => {
           publicId: result.public_id,
           width: result.width,
           height: result.height,
+          duration: result.duration,
           format: result.format
         });
       }
@@ -76,17 +92,18 @@ export const uploadToCloudinary = (buffer, options = {}) => {
 };
 
 /**
- * Delete an image from Cloudinary by its publicId
+ * Delete a media asset from Cloudinary by its publicId
  * @param {string} publicId
+ * @param {string} [resourceType='image']
  * @returns {Promise<Object>}
  */
-export const deleteFromCloudinary = async (publicId) => {
+export const deleteFromCloudinary = async (publicId, resourceType = 'image') => {
   if (!isCloudinaryConfigured() || !publicId || publicId.startsWith('dev_')) {
     return { result: 'ok', mocked: true };
   }
 
   try {
-    const result = await cloudinary.uploader.destroy(publicId);
+    const result = await cloudinary.uploader.destroy(publicId, { resource_type: resourceType });
     return result;
   } catch (error) {
     console.error('Cloudinary destroy error:', error);

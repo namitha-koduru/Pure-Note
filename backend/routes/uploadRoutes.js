@@ -1,6 +1,6 @@
 import express from 'express';
-import { uploadImages, deleteImage } from '../controllers/uploadController.js';
-import { upload, handleMulterErrors } from '../middleware/uploadMiddleware.js';
+import { uploadImages, uploadVideo, deleteImage } from '../controllers/uploadController.js';
+import { upload, videoUpload, handleMulterErrors } from '../middleware/uploadMiddleware.js';
 
 const router = express.Router();
 
@@ -9,6 +9,13 @@ router.post(
   '/images',
   handleMulterErrors(upload.array('images', 10)),
   uploadImages
+);
+
+// POST /api/uploads/video - Upload single video recording or file
+router.post(
+  '/video',
+  handleMulterErrors(videoUpload.single('video')),
+  uploadVideo
 );
 
 // DELETE /api/uploads/images/:publicId - Delete an image by publicId
